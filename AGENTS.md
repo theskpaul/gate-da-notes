@@ -39,6 +39,9 @@ assets/queueplayer.js  queue animation
 assets/speed.js        0.5x/1x/2x/4x control, shared by all four players
 assets/code.js         syntax highlighting + copy button + line numbers
 assets/calendar.js     month grids and countdown on calendar.html
+assets/questions.js    search + filter engine for the question bank
+assets/questions.json  all 195 questions from the 2024-2026 papers
+assets/papers/         the three source PDFs, linked from each question card
 assets/*.py            downloadable copies of the implementations
 assets/img/            the original handwritten photos
 ```
@@ -51,6 +54,7 @@ assets/img/            the original handwritten photos
 | `progress.html` | Every syllabus topic with a status pill, grouped by section. Sections carry `id="sec-1"` … `id="sec-8"` |
 | `coverage.html` | What's left, by section, with the pace needed |
 | `calendar.html` | Exam countdown, month grids, and the note-upload history |
+| `questions.html` | Question bank — all 195 questions from the 2024/2025/2026 papers, searchable and filterable by year, marks, type and topic |
 | `bfs.html`, `dfs.html`, `comparison.html` | BFS / DFS on trees, plus the undirected comparison |
 | `bfs-directed.html`, `comparison-directed.html` | The same searches on a 13-node directed graph |
 | `matrices.html` | Linear algebra |
@@ -135,6 +139,29 @@ runtime into a highlighted block with a copy button and a line-number gutter. No
 
 After editing, confirm the rendered `textContent` still matches the source file exactly — a bad highlighter
 regex silently eats characters.
+
+## The question bank
+
+`questions.html` is driven entirely by `assets/questions.json`:
+
+```json
+{"y":"2025","n":64,"p":34,"m":2,"k":"NAT","g":["Programming & Data Structures"],"t":"full question text"}
+```
+
+- `y` year · `n` question number · `p` page in that year's PDF · `m` marks · `k` type · `g` tags · `t` text
+- `k` is one of `GA`, `MCQ`, `MSQ`, `NAT`. MSQ is detected from phrasing ("is/are correct"); NAT from the
+  absence of `(A)` options.
+- `g` tags come from keyword matching in `TAGS` — if you regenerate the JSON, check the tag counts.
+
+**Regenerating it.** The questions are parsed from the PDFs in `assets/papers/` with PyMuPDF. The parser
+splits on `^[ \t]*Q\.\s?(\d+)(?=\s|$)`. Two traps cost real time:
+
+- Use `[ \t]*`, **not** `\s*`, after the anchor — `\s*` swallows the newline and the recorded page number
+  drifts one page back for every question.
+- Some papers write `Q.3 Text…` on one line, others put `Q.3` alone. The lookahead `(?=\s|$)` handles both.
+
+Text extraction flattens fractions and drops figures, so questions with matrices or diagrams read poorly.
+That is why every card links to `assets/papers/DA<year>.pdf#page=<p>` — the paper is the authority.
 
 ## Design system
 
