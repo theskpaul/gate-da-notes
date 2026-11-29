@@ -553,3 +553,51 @@ pre,code,pre code{font-family:var(--font-mono)}
 .gp-arrowhead{fill:var(--line-strong);transition:fill .25s ease}
 .gp-edge.done{stroke:var(--accent)}
 line.gp-edge.done + *{stroke:var(--accent)}
+
+/* ---------- question bank ---------- */
+.qbar{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm);margin:18px 0 10px}
+.qsearch{width:100%;font:inherit;font-size:.95rem;padding:10px 14px;border-radius:99px;
+  border:1px solid var(--line-strong);background:var(--bg);color:var(--fg)}
+.qsearch:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.qlabel{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);min-width:52px}
+.chip{font:inherit;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);
+  transition:background .13s ease,color .13s ease,border-color .13s ease}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--gp-on-accent)}
+.chip.topic{font-size:.74rem}
+.qreset{font:inherit;font-size:.78rem;font-weight:600;align-self:flex-start;padding:5px 13px;
+  border-radius:99px;border:1px dashed var(--line-strong);background:none;color:var(--muted);cursor:pointer}
+.qreset:hover{color:var(--fg);border-color:var(--fg)}
+.qcount{font-size:.84rem;color:var(--muted);margin:6px 0 14px}
+.qlist{display:flex;flex-direction:column;gap:12px}
+.qcard{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);
+  padding:14px 16px;box-shadow:var(--shadow-sm)}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.qnum{font-family:var(--font-mono);font-size:.8rem;font-weight:600;color:var(--fg)}
+.qbadge{font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 8px;border-radius:99px;background:var(--bg-soft);color:var(--muted)}
+.qbadge.t-MCQ{background:var(--accent-soft);color:var(--accent-ink)}
+.qbadge.t-MSQ{background:var(--ok-soft);color:var(--ok)}
+.qbadge.t-NAT{background:var(--bg-soft);color:var(--fg)}
+.qpaper{margin-left:auto;font-size:.76rem;font-weight:600;color:var(--accent-ink);text-decoration:none}
+.qpaper:hover{text-decoration:underline}
+.qtags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.qtag{font-size:.68rem;font-weight:600;padding:2px 9px;border-radius:99px;
+  border:1px solid var(--line);color:var(--muted)}
+.qtext{margin:0;font-size:.9rem;line-height:1.62;white-space:pre-wrap;overflow-wrap:anywhere}
+.qmore{display:block;margin:18px auto 0;font:inherit;font-size:.85rem;font-weight:650;
+  padding:9px 22px;border-radius:99px;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--fg);cursor:pointer}
+.qmore:hover{background:var(--accent-soft);border-color:var(--accent)}
+.qempty,.qerr{color:var(--muted);font-size:.9rem;padding:20px 0}
+@media(max-width:640px){
+  .nav .in{gap:10px 12px}
+  .nav .lnk{font-size:12.6px}
+  .qbar{padding:14px 14px}
+  .qlabel{min-width:100%;margin-bottom:2px}
+  .chip{font-size:.74rem;padding:5px 10px}
+}
