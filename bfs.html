@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#9a6a1c"><title>Uninformed Search — BFS · GATE DA Notes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=28"></head><body><script src="assets/speed.js?v=2" defer></script><div class="nav"><div class="in"><a class="brand" href="index.html#top">GATE DA · Notes</a><a class="lnk" href="index.html">Home</a><a class="lnk" href="index.html#index">Index</a><a class="lnk" href="progress.html">Progress</a><a class="lnk" href="coverage.html">Coverage</a><a class="lnk" href="calendar.html">Calendar</a><a class="lnk" href="questions.html">Questions</a><span class="sp"></span><a class="lnk" href="https://github.com/theskpaul/gate-da-notes">Repo</a></div></div><div class="wrap"><p class="crumb"><a href="index.html">Index</a> › DA-110 · AI</p><div class="hero"><span class="badge">DA-110 · AI</span><h1>Uninformed Search — BFS</h1></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#9a6a1c"><title>Uninformed Search — BFS · GATE DA Notes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=28"></head><body><script src="assets/speed.js?v=2" defer></script><div class="nav"><div class="in"><a class="brand" href="index.html#top">GATE DA $\cdot$ Notes</a><a class="lnk" href="index.html">Home</a><a class="lnk" href="index.html#index">Index</a><a class="lnk" href="progress.html">Progress</a><a class="lnk" href="coverage.html">Coverage</a><a class="lnk" href="calendar.html">Calendar</a><a class="lnk" href="questions.html">Questions</a><span class="sp"></span><a class="lnk" href="https://github.com/theskpaul/gate-da-notes">Repo</a></div></div><div class="wrap"><p class="crumb"><a href="index.html">Index</a> › DA-110 $\cdot AI$</p><div class="hero"><span class="badge">DA-110 $\cdot AI$</span><h1>Uninformed Search — BFS</h1></div>
 <h2><span class="bar"></span>1. What is it?</h2>
 <ul>
 <li><b>Uninformed search</b> — brute force: every path and node is checked, with no heuristic.</li>
@@ -15,7 +15,7 @@ stops when the goal is found.</li>
 
 <h2><span class="bar"></span>3. Rules and complexity</h2>
 <ul>
-<li>Time and space: <b>O(b^d)</b> — both exponential. BFS's real cost is <em>space</em>: it stores the whole frontier.</li>
+<li>Time and space: <b>$O(b^d)$</b> — both exponential. BFS's real cost is <em>space</em>: it stores the whole frontier.</li>
 <li>Processes one level at a time, treating every edge as costing the same. That unit-cost assumption — not the absence of a heuristic — is why weights are never read.</li>
 <li>A node already queued or visited is not added again.</li>
 <li>The path is recovered by <b>backtracking</b>: find which node added the goal, repeat to the start.</li>
@@ -23,7 +23,7 @@ stops when the goal is found.</li>
 </ul>
 
 <h2><span class="bar"></span>4. Example A — tree, S to G</h2>
-<p><b>Edges:</b> S→A, S→B, S→C · A→E, A→F, A→H · B→I, B→J · C→K, C→M · I→G (Goal) · M→N, M→O</p>
+<p><b>Edges:</b> $S\to A, S\to B, S\to C \cdot A\to E, A\to F, A\to H \cdot B\to I, B\to J \cdot C\to K, C\to M \cdot I\to G$ (Goal) $\cdot M\to N, M\to O$</p>
 <div class="gp" data-graph="g-bfs"><div class="gp-stage"></div><div class="gp-bar"><button class="gp-play" type="button">Play</button><button class="gp-step" type="button">Step</button><button class="gp-reset" type="button">Reset</button><span class="spd" role="group" aria-label="Animation speed"><button class="spd-btn" type="button" data-speed="0.5">0.5&times;</button><button class="spd-btn is-on" type="button" data-speed="1">1&times;</button><button class="spd-btn" type="button" data-speed="2">2&times;</button><button class="spd-btn" type="button" data-speed="4">4&times;</button></span><p class="gp-caption"></p></div></div><script type="application/json" id="g-bfs">{"width": 740, "height": 380, "alt": "BFS traversal of the example tree", "nodes": {"S": [360, 34], "A": [180, 120], "B": [360, 120], "C": [545, 120], "E": [85, 215], "F": [180, 215], "H": [275, 215], "I": [335, 215], "J": [420, 215], "K": [495, 215], "M": [620, 215], "G": [335, 315], "N": [565, 315], "O": [675, 315]}, "edges": [["S", "A"], ["S", "B"], ["S", "C"], ["A", "E"], ["A", "F"], ["A", "H"], ["B", "I"], ["B", "J"], ["C", "K"], ["C", "M"], ["I", "G"], ["M", "N"], ["M", "O"]], "steps": [{"v": "S", "t": "visit S \u00b7 enqueue A, B, C", "p": null}, {"v": "A", "t": "visit A \u00b7 enqueue E, F, H", "p": "S"}, {"v": "B", "t": "visit B \u00b7 enqueue I, J", "p": "S"}, {"v": "C", "t": "visit C \u00b7 enqueue K, M", "p": "S"}, {"v": "E", "t": "visit E \u2014 leaf, nothing enqueued", "p": "A"}, {"v": "F", "t": "visit F \u2014 leaf", "p": "A"}, {"v": "H", "t": "visit H \u2014 leaf", "p": "A"}, {"v": "I", "t": "visit I \u00b7 enqueue G  \u2190 goal found", "p": "B"}, {"v": "J", "t": "visit J \u2014 leaf", "p": "B"}, {"v": "K", "t": "visit K \u2014 leaf", "p": "C"}, {"v": "M", "t": "visit M \u00b7 enqueue N, O", "p": "C"}, {"v": "G", "t": "visit G \u2014 GOAL, stop", "p": "I"}]}</script>
 
 <h3>Queue and Visited (as written)</h3>
@@ -36,26 +36,26 @@ stops when the goal is found.</li>
 <tr><td>S A B C E F H I J K M G</td><td>… E F H I J K M</td></tr>
 <tr><td>S A B C E F H I J K M G N O</td><td>… G</td></tr>
 </tbody></table></div>
-<p>Goal node G <b>visited</b> → the algorithm stops and does not check the remaining nodes.</p>
+<p>Goal node G <b>visited</b> $\to$ the algorithm stops and does not check the remaining nodes.</p>
 
 <h3>True queue contents (behind the scenes)</h3>
 <p class="sub">The cumulative column only grows. This is the actual queue — it shrinks from the front.</p>
-<div class="tw"><table><thead><tr><th>Step</th><th>Action</th><th>Queue (front → back)</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>Step</th><th>Action</th><th>Queue (front $\to$ back)</th></tr></thead><tbody>
 <tr><td>0</td><td>enqueue S</td><td>S</td></tr>
-<tr><td>1</td><td>visit S · enqueue A, B, C</td><td>A, B, C</td></tr>
-<tr><td>2</td><td>visit A · enqueue E, F, H</td><td>B, C, E, F, H</td></tr>
-<tr><td>3</td><td>visit B · enqueue I, J</td><td>C, E, F, H, I, J</td></tr>
-<tr><td>4</td><td>visit C · enqueue K, M</td><td>E, F, H, I, J, K, M</td></tr>
+<tr><td>1</td><td>visit S $\cdot$ enqueue A, B, C</td><td>A, B, C</td></tr>
+<tr><td>2</td><td>visit A $\cdot$ enqueue E, F, H</td><td>B, C, E, F, H</td></tr>
+<tr><td>3</td><td>visit B $\cdot$ enqueue I, J</td><td>C, E, F, H, I, J</td></tr>
+<tr><td>4</td><td>visit C $\cdot$ enqueue K, M</td><td>E, F, H, I, J, K, M</td></tr>
 <tr><td>5</td><td>visit E (leaf)</td><td>F, H, I, J, K, M</td></tr>
 <tr><td>6</td><td>visit F (leaf)</td><td>H, I, J, K, M</td></tr>
 <tr><td>7</td><td>visit H (leaf)</td><td>I, J, K, M</td></tr>
-<tr><td>8</td><td>visit I · enqueue G</td><td>J, K, M, G</td></tr>
+<tr><td>8</td><td>visit I $\cdot$ enqueue G</td><td>J, K, M, G</td></tr>
 <tr><td>9</td><td>visit J (leaf)</td><td>K, M, G</td></tr>
 <tr><td>10</td><td>visit K (leaf)</td><td>M, G</td></tr>
-<tr><td>11</td><td>visit M · enqueue N, O</td><td>G, N, O</td></tr>
-<tr><td>12</td><td>visit G → <b>GOAL</b>, stop</td><td>N, O</td></tr>
+<tr><td>11</td><td>visit M $\cdot$ enqueue N, O</td><td>G, N, O</td></tr>
+<tr><td>12</td><td>visit G $\to$ <b>GOAL</b>, stop</td><td>N, O</td></tr>
 </tbody></table></div>
-<p>The queue peaks at 7 and still holds 2 when the goal is found — the O(b^d) space cost, made concrete.</p>
+<p>The queue peaks at 7 and still holds 2 when the goal is found — the $O(b^d)$ space cost, made concrete.</p>
 
 <h2><span class="bar"></span>5. Example B — weighted graph, S to G</h2>
 <pre class="mermaid">graph LR
@@ -67,8 +67,8 @@ stops when the goal is found.</li>
   B ---|4| G
   C ---|3| G
   D ---|3| G</pre>
-<p><b>Edges:</b> S–A 2 · S–B 1 · S–C 5 · A–D 3 · B–D 2 · B–G 4 · C–G 3 · D–G 3.
-Path <b>S → B → G</b> — B is the node that added G first. Note that here S→B→G (cost 5) also happens to be the cheapest route, so this example does <b>not</b> by itself prove BFS ignores weights; a graph where the cheapest path has more edges would.</p>
+<p><b>Edges:</b> S–A 2 $\cdot$ S–B 1 $\cdot$ S–C 5 $\cdot$ A–D 3 $\cdot$ B–D 2 $\cdot$ B–G 4 $\cdot$ C–G 3 $\cdot$ D–G 3.
+Path <b>S $\to B \to G$</b> — B is the node that added G first. Note that here $S\to B\to G$ (cost 5) also happens to be the cheapest route, so this example does <b>not</b> by itself prove BFS ignores weights; a graph where the cheapest path has more edges would.</p>
 
 <h2><span class="bar"></span>6. Example C — graph, A to E</h2>
 <pre class="mermaid">graph LR
@@ -82,8 +82,8 @@ Path <b>S → B → G</b> — B is the node that added G first. Note that here S
   G --- F
   G --- H
   H --- E</pre>
-<p><b>Edges:</b> A–B, A–S · S–C, S–G · C–D, C–E (Goal), C–F · G–F, G–H · H–E.
-Visited: A, AB, ABS, ABSC, ABSCG, ABSCGD, <b>ABSCGDE</b> ← goal reached.</p>
+<p><b>Edges:</b> A–B, A–S $\cdot$ S–C, S–G $\cdot$ C–D, C–E (Goal), C–F $\cdot$ G–F, G–H $\cdot$ H–E.
+Visited: A, AB, ABS, ABSC, ABSCG, ABSCGD, <b>ABSCGDE</b> $\leftarrow$ goal reached.</p>
 
 <h2><span class="bar"></span>7. GATE-style traps</h2>
 <ul class="trap">
@@ -92,7 +92,7 @@ Visited: A, AB, ABS, ABSC, ABSCG, ABSCGD, <b>ABSCGDE</b> ← goal reached.</p>
 <li>Path is recovered by <b>backtracking</b>, goal to start.</li>
 <li>State your stopping convention — stop when the goal is <em>listed</em> vs <em>visited</em>; the traces differ.</li>
 </ul>
-<h2><span class="bar"></span>Original handwritten pages</h2><p class="sub">Tap a page to open it full size — check the typed version against your writing.</p><div class="gal"><a href="assets/img/bfs-1.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-1.jpg" alt="BFS page 1" loading="lazy"><span>BFS page 1</span></a><a href="assets/img/bfs-2.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-2.jpg" alt="BFS page 2" loading="lazy"><span>BFS page 2</span></a><a href="assets/img/bfs-3.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-3.jpg" alt="BFS page 3" loading="lazy"><span>BFS page 3</span></a><a href="assets/img/bfs-4.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-4.jpg" alt="BFS page 4" loading="lazy"><span>BFS page 4</span></a></div><footer><span>GATE DA · Feb 2027</span><span class="sp"></span><a href="index.html">Index</a><a href="progress.html">Progress</a><a href="calendar.html">Calendar</a><a href="coverage.html">Coverage</a><a href="https://github.com/theskpaul/gate-da-notes">Source</a></footer></div><script src="assets/player.js?v=6" defer></script><script src="assets/calendar.js?v=3" defer></script>
+<h2><span class="bar"></span>Original handwritten pages</h2><p class="sub">Tap a page to open it full size — check the typed version against your writing.</p><div class="gal"><a href="assets/img/bfs-1.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-1.jpg" alt="BFS page 1" loading="lazy"><span>BFS page 1</span></a><a href="assets/img/bfs-2.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-2.jpg" alt="BFS page 2" loading="lazy"><span>BFS page 2</span></a><a href="assets/img/bfs-3.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-3.jpg" alt="BFS page 3" loading="lazy"><span>BFS page 3</span></a><a href="assets/img/bfs-4.jpg" target="_blank" rel="noopener"><img src="assets/img/bfs-4.jpg" alt="BFS page 4" loading="lazy"><span>BFS page 4</span></a></div><footer><span>GATE DA $\cdot$ Feb 2027</span><span class="sp"></span><a href="index.html">Index</a><a href="progress.html">Progress</a><a href="calendar.html">Calendar</a><a href="coverage.html">Coverage</a><a href="https://github.com/theskpaul/gate-da-notes">Source</a></footer></div><script src="assets/player.js?v=6" defer></script><script src="assets/calendar.js?v=3" defer></script>
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
 mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'neutral'});

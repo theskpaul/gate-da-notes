@@ -213,6 +213,12 @@ must include it:
 <script src="assets/math.js?v=N" defer></script>
 ```
 
+**The note pages are converted too.** `tools/notes_math.py` + `tools/apply_notes_math.py` walk every text node
+(outside `pre`, `code`, `button`, `script`) and wrap maths runs in `$…$`, converting Unicode superscripts
+(`A⁻¹` → `A^{-1}`), subscripts (`aᵢⱼ` → `a_{ij}`) and symbols. It is conservative on purpose: it never swallows
+an English word, so `read Aᵀ as the conjugate transpose` keeps "as" as prose. Re-run it after editing a note
+page that still uses plain-text maths.
+
 **Rules of the road:**
 
 - **Never put LaTeX inside `<pre>` or `<code>`.** Those are ignored on purpose, so a `$` in a Python snippet

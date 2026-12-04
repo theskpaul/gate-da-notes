@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#9a6a1c"><title>Stack · GATE DA Notes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=28"></head><body><script src="assets/speed.js?v=2" defer></script><div class="nav"><div class="in"><a class="brand" href="index.html#top">GATE DA · Notes</a><a class="lnk" href="index.html">Home</a><a class="lnk" href="index.html#index">Index</a><a class="lnk" href="progress.html">Progress</a><a class="lnk" href="coverage.html">Coverage</a><a class="lnk" href="calendar.html">Calendar</a><a class="lnk" href="questions.html">Questions</a><span class="sp"></span><a class="lnk" href="https://github.com/theskpaul/gate-da-notes">Repo</a></div></div><div class="wrap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#9a6a1c"><title>Stack · GATE DA Notes</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=28"></head><body><script src="assets/speed.js?v=2" defer></script><div class="nav"><div class="in"><a class="brand" href="index.html#top">GATE DA $\cdot$ Notes</a><a class="lnk" href="index.html">Home</a><a class="lnk" href="index.html#index">Index</a><a class="lnk" href="progress.html">Progress</a><a class="lnk" href="coverage.html">Coverage</a><a class="lnk" href="calendar.html">Calendar</a><a class="lnk" href="questions.html">Questions</a><span class="sp"></span><a class="lnk" href="https://github.com/theskpaul/gate-da-notes">Repo</a></div></div><div class="wrap">
 <p class="crumb"><a href="index.html">Index</a> › Programming, DSA</p>
 <div class="hero"><span class="badge">Programming, DSA</span><h1>Stack — array-backed</h1></div>
 
@@ -32,7 +32,7 @@ and there is no way to touch anything underneath. Here it is built on a Python l
 </tbody></table></div>
 
 <h2><span class="bar"></span>4. The code</h2>
-<p class="sub">Python 3.10+. A pure data structure — no menu, no input handling.
+<p class="sub">Python $3.10+$. A pure data structure — no menu, no input handling.
 <a href="assets/stack.py">Download stack.py</a></p>
 <pre><code>class Stack:
     def __init__(self):
@@ -123,8 +123,8 @@ the same underflow/overflow idea one level up.</li>
 <ul>
 <li><b>Function calls and recursion.</b> Every call frame is pushed and popped on return. "Stack overflow" is
 literally this stack running out of room.</li>
-<li><b>Expression conversion.</b> Infix → postfix uses a stack of operators (the shunting-yard algorithm);
-postfix → value uses a stack of operands.</li>
+<li><b>Expression conversion.</b> Infix $\to$ postfix uses a stack of operators (the shunting-yard algorithm);
+postfix $\to$ value uses a stack of operands.</li>
 <li><b>Balanced brackets.</b> Push every opening bracket; on a closing one, pop and check it matches. An empty
 stack at the end means balanced — a non-empty one, or a pop on empty, means it is not.</li>
 <li><b>Undo, and the browser's back button.</b> The most recent action is the first one undone. LIFO.</li>
@@ -137,7 +137,7 @@ stack at the end means balanced — a non-empty one, or a pop on empty, means it
 <div class="tw"><table><thead><tr><th>Token</th><th>Action</th><th>Stack after</th></tr></thead><tbody>
 <tr><td>5</td><td>push</td><td>5</td></tr>
 <tr><td>3</td><td>push</td><td>5, 3</td></tr>
-<tr><td>+</td><td>pop 3, pop 5, push 8</td><td>8</td></tr>
+<tr><td>$+$</td><td>pop 3, pop 5, push 8</td><td>8</td></tr>
 <tr><td>8</td><td>push</td><td>8, 8</td></tr>
 <tr><td>2</td><td>push</td><td>8, 8, 2</td></tr>
 <tr><td>&minus;</td><td>pop 2, pop 8, push 6</td><td>8, 6</td></tr>
@@ -146,5 +146,5 @@ stack at the end means balanced — a non-empty one, or a pop on empty, means it
 <p style="margin:0">Result <b>48</b>. Every operand is pushed once and popped once: O(n) time, O(n) space.</p>
 </div>
 
-<footer><span>GATE DA · Feb 2027</span><span class="sp"></span><a href="index.html">Index</a><a href="progress.html">Progress</a><a href="calendar.html">Calendar</a><a href="coverage.html">Coverage</a><a href="https://github.com/theskpaul/gate-da-notes">Source</a></footer></div><script src="assets/player.js?v=6" defer></script><script src="assets/calendar.js?v=3" defer></script>
+<footer><span>GATE DA $\cdot$ Feb 2027</span><span class="sp"></span><a href="index.html">Index</a><a href="progress.html">Progress</a><a href="calendar.html">Calendar</a><a href="coverage.html">Coverage</a><a href="https://github.com/theskpaul/gate-da-notes">Source</a></footer></div><script src="assets/player.js?v=6" defer></script><script src="assets/calendar.js?v=3" defer></script>
 <script src="assets/pyq.js?v=2" defer></script><script src="assets/urgency.js?v=10" defer></script><script src="assets/stackplayer.js?v=2" defer></script><script src="assets/code.js?v=1" defer></script><script src="assets/math.js?v=4" defer></script></body></html>
