@@ -51,6 +51,9 @@
     walk(function (n) { if (n.nodeValue.indexOf(PH) !== -1) n.nodeValue = n.nodeValue.split(PH).join("$"); });
   }
 
+  /* exposed so content rendered later (the question bank) can ask for another pass */
+  window.renderMath = render;
+
   load(BASE + "katex.min.js", function () {
     load(BASE + "contrib/auto-render.min.js", render);
   });

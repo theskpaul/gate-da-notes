@@ -167,5 +167,8 @@
     var left = hits.length - PAGE;
     more.style.display = left > 0 ? "" : "none";
     more.textContent = "Show " + Math.min(40, left) + " more of " + hits.length;
+
+    /* cards are built after page load, so ask KaTeX to render the maths in them */
+    if (window.renderMath) window.renderMath();
   }
 })();

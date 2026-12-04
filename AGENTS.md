@@ -155,12 +155,36 @@ regex silently eats characters.
   absence of `(A)` options.
 - `g` tags come from keyword matching in `TAGS` — if you regenerate the JSON, check the tag counts.
 
-**Regenerating it.** The questions are parsed from the PDFs in `assets/papers/` with PyMuPDF. The parser
+**Regenerating it.** Run the three scripts in `tools/`, in order:
+
+```bash
+python tools/extract_math.py    # PDFs -> raw_spans.json (supers/subs recovered from font size)
+python tools/build_bank.py      # + LaTeX conversion -> assets/questions.json
+```
+
+`tools/tolatex.py` holds the symbol map and the maths-wrapping rules.
+
+The questions are parsed from the PDFs in `assets/papers/` with PyMuPDF. The parser
 splits on `^[ \t]*Q\.\s?(\d+)(?=\s|$)`. Two traps cost real time:
 
 - Use `[ \t]*`, **not** `\s*`, after the anchor — `\s*` swallows the newline and the recorded page number
   drifts one page back for every question.
 - Some papers write `Q.3 Text…` on one line, others put `Q.3` alone. The lookahead `(?=\s|$)` handles both.
+
+**Superscripts survive.** The PDF marks a superscript with a smaller font at a raised baseline, so
+`extract_math.py` reads span geometry and rebuilds `A3` as `A^{3}`. That is why the maths is trustworthy —
+do not "simplify" that step away.
+
+**LaTeX is verified, not assumed.** After regenerating, render every formula and count failures:
+
+```js
+// load the page, then:
+document.querySelectorAll('.katex-error').length   // must be 0
+```
+
+A good way is to write all spans into one throwaway HTML page and check each. Three real bugs were caught this
+way: a double superscript (`x^{(i)}^{2}`), a private-use arrow glyph (`\uf0e0`) used for "→" in the database
+questions, and an unclosed `\{`.
 
 Text extraction flattens fractions and drops figures, so questions with matrices or diagrams read poorly.
 That is why every card links to `assets/papers/DA<year>.pdf#page=<p>` — the paper is the authority.
