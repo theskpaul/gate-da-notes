@@ -75,6 +75,8 @@ Copy an existing note page (`stack.html` is a good template) and keep this shape
 <h2><span class="bar"></span>1. Section title</h2>
 ...
 <footer>…</footer>
+<!-- add this if the page contains any maths -->
+<script src="assets/math.js?v=N" defer></script>
 ```
 
 Then, in order:
@@ -163,6 +165,41 @@ splits on `^[ \t]*Q\.\s?(\d+)(?=\s|$)`. Two traps cost real time:
 Text extraction flattens fractions and drops figures, so questions with matrices or diagrams read poorly.
 That is why every card links to `assets/papers/DA<year>.pdf#page=<p>` — the paper is the authority.
 
+## Maths — always LaTeX
+
+**Every mathematical expression, formula, symbol or equation in the notes is written in LaTeX.** No plain-text
+approximations, no Unicode stand-ins like `λ` typed as `lambda`, no "x^2" written as prose.
+
+```html
+<p>For any <b>n × n</b> matrix, $\det(M) = \prod_i \lambda_i$.</p>
+
+$$A = I_n + xx^{\top}, \qquad x^{\top}x = 1$$
+```
+
+| Delimiter | Use |
+|---|---|
+| `$…$` | inline maths inside a sentence |
+| `$$…$$` | display maths, on its own line |
+| `\(…\)` and `\[…\]` | also accepted |
+
+**Rendering.** `assets/math.js` loads KaTeX (v0.16.11, from jsDelivr) and renders on load. Any page with maths
+must include it:
+
+```html
+<script src="assets/math.js?v=N" defer></script>
+```
+
+**Rules of the road:**
+
+- **Never put LaTeX inside `<pre>` or `<code>`.** Those are ignored on purpose, so a `$` in a Python snippet
+  cannot be eaten. Code stays plain text.
+- **A literal dollar sign is `\$`.** `math.js` swaps it out before rendering and puts it back after, so
+  `\$5 and \$9` survives. An unescaped `$` will be treated as an opening delimiter.
+- **If the CDN is unreachable the page still works** — the raw LaTeX simply stays visible. That is a
+  deliberate fallback, not a bug.
+- KaTeX throws on bad syntax by default; `throwOnError: false` is set, so a mistake renders in red rather than
+  killing the rest of the page. Still check a page after adding maths.
+
 ## Design system
 
 One stylesheet, CSS custom properties, light and dark themes via `prefers-color-scheme`.
@@ -188,6 +225,7 @@ Before committing a page:
 - [ ] Numbers agree across `index`, `progress`, `coverage`, `urgency.js`
 - [ ] Looks right at 390px and 1200px wide
 - [ ] Any edited CSS/JS has a bumped `?v=`
+- [ ] Maths is written in LaTeX and the page includes `assets/math.js`
 
 ## Deploying
 
