@@ -627,8 +627,9 @@ line.gp-edge.done + *{stroke:var(--accent)}
 .qmore:hover{background:var(--accent-soft);border-color:var(--accent)}
 .qempty,.qerr{color:var(--muted);font-size:.9rem;padding:20px 0;text-align:center}
 @media(max-width:640px){
-  .nav .in{gap:10px 12px}
-  .nav .lnk{font-size:12.6px}
+  .nav .in{gap:8px 9px}
+  .nav .lnk{font-size:11.6px;letter-spacing:-.1px}
+  .nav .brand{font-size:13px}
   .qbar{padding:14px}
   /* one horizontally scrolling strip per filter row instead of six stacked rows */
   .qrow{display:block;overflow-x:auto;white-space:nowrap;padding-bottom:7px;

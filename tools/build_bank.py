@@ -24,16 +24,26 @@ def reflow(lines):
     return out
 
 OPT = re.compile(r"\(([A-D])\)\s*")
+OPT_STRICT = re.compile(r"(?m)^[ \t]*\(([A-D])\)[ \t]*")
 def split_options(text):
-    ms = list(OPT.finditer(text))
-    if len(ms) < 2 or ms[0].group(1) != "A": return text, None
-    stem = text[:ms[0].start()].strip()
+    """find a genuine A,B,C,D run — option letters also occur in prose (A.extend(B))"""
+    ms = list(OPT_STRICT.finditer(text))
+    if sum(1 for _ in ms) < 4:
+        ms = list(OPT.finditer(text))
+    run = None
+    for start in range(len(ms) - 3):
+        if [ms[start + k].group(1) for k in range(4)] == ["A", "B", "C", "D"]:
+            run = start                      # keep the LAST run: options sit at the end
+    if run is None:
+        return text, None
+    four = ms[run:run + 4]
+    stem = text[:four[0].start()].strip()
     opts = []
-    for i, m in enumerate(ms):
-        end = ms[i+1].start() if i+1 < len(ms) else len(text)
+    for i, m in enumerate(four):
+        end = four[i + 1].start() if i + 1 < 4 else len(text)
         body = re.sub(r"\s+", " ", text[m.end():end]).strip()
         opts.append({"l": m.group(1), "t": body})
-    if [o["l"] for o in opts] != ["A","B","C","D"] or any(not o["t"] for o in opts):
+    if any(not o["t"] for o in opts):
         return text, None
     return stem, opts
 
@@ -63,6 +73,9 @@ for year, qs in raw.items():
         joined = "\n".join(lines)
         stem, opts = split_options(joined)
         stem = re.sub(r"\n{2,}", "\n", stem).strip()
+        if not opts:
+            # options that are pure figures leave bare (A) (B) (C) (D) behind
+            stem = re.sub(r"(?:\s*\([A-D]\))+\.?\s*$", "", stem).strip()
         prev = old.get((year, n), {})
         item = {
             "y": year, "n": n, "p": q["page"],
@@ -77,6 +90,32 @@ for year, qs in raw.items():
         elif re.search(r"is/are (correct|true)|statements? (is|are) correct|which of the following (statements|options) (is|are)", stem, re.I): item["k"] = "MSQ"
         else: item["k"] = "MCQ"
         data.append(item)
+
+# Questions the extractor cannot get right on its own. Kept here so a rebuild never loses them.
+FIXUPS = {
+    ("2024", 61): {
+        "t": ("Let $u = [1, 2, 3, 4, 5]^{\\top}$, and let "
+              "$C_{1}, C_{2}, C_{3}, C_{4}, C_{5}$ be the singular values of the matrix "
+              "$M = uu^{\\top}$ (where $u^{\\top}$ is the transpose of $u$). "
+              "The value of $\\sum_{i=1}^{5} C_{i}$ is ______."),
+        "code": False},
+    ("2026", 17): {
+        "replace": [("$F=\\{A\uf0e0BC, CD\uf0e0E, E\uf0e0A}",
+                     "$F=\\{A \\to BC,\\ CD \\to E,\\ E \\to A\\}$")]},
+    ("2025", 60): {
+        "replace": [("u^{\\top}x^{(i)}^{2}", "{u^{\\top}x^{(i)}}^{2}")]},
+}
+
+for item in data:
+    fx = FIXUPS.get((item["y"], item["n"]))
+    if not fx: continue
+    if "t" in fx: item["t"] = fx["t"]
+    if "code" in fx: item["code"] = fx["code"]
+    for old, new in fx.get("replace", []):
+        item["t"] = item["t"].replace(old, new)
+    for o in (item["o"] or []):
+        for old, new in fx.get("replace", []):
+            o["t"] = o["t"].replace(old, new)
 
 data.sort(key=lambda d: (d["y"], d["n"]))
 json.dump(data, open("/scratch/work/push/assets/questions.json","w"), ensure_ascii=False, separators=(",",":"))
