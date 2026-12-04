@@ -11,6 +11,10 @@ SYM = {"∈":"\\in","∉":"\\notin","×":"\\times","÷":"\\div","≤":"\\le","�
        "√":"\\sqrt","∠":"\\angle","±":"\\pm","∘":"\\circ","∀":"\\forall","∃":"\\exists",
        "⌈":"\\lceil","⌉":"\\rceil","⌊":"\\lfloor","⌋":"\\rfloor"}
 
+CTRL = {"\x12": "(", "\x13": ")", "\x14": "[", "\x15": "]", "\x00": "", "\x01": "",
+        "\x02": "", "\x03": "", "\x04": "", "\x05": "", "\x06": "", "\x07": "",
+        "\x0b": " ", "\x0c": " ", "\x0e": "", "\x0f": ""}
+
 def to_ascii_math(t):
     out = []
     for ch in t:
@@ -20,18 +24,39 @@ def to_ascii_math(t):
         elif 0x1D400 <= o <= 0x1D7CD:          # maths letters, every style block
             off = (o - 0x1D400) % 52
             out.append(chr(ord('A') + off) if off < 26 else chr(ord('a') + off - 26))
+        elif ch in CTRL: out.append(CTRL[ch])
         elif o == 0x210E: out.append("h")
         elif 0x0300 <= o <= 0x036F:            # combining marks: keep the bar, drop the rest
             out.append("\u0305" if o == 0x0305 else "")
         else: out.append(ch)
     return "".join(out)
 
-def line_to_text(line):
-    spans = line["spans"]
-    if not spans: return ""
+def span_class(span, base_size, base_y):
+    small = span["size"] < base_size * 0.92
+    y = span["origin"][1]
+    if small and y < base_y - 1.2: return "sup"
+    if small and y > base_y + 1.2: return "sub"
+    return "base"
+
+def row_cells(spans):
+    """split a row into cells at the wide gaps"""
+    if not spans: return []
+    spans = sorted(spans, key=lambda s: s["bbox"][0])
+    cells, cur, prev_end = [], [], None
+    for s in spans:
+        if prev_end is not None and s["bbox"][0] - prev_end > 1.5 and cur:
+            cells.append("".join(cur).strip()); cur = []
+        cur.append(s["text"]); prev_end = s["bbox"][2]
+    if cur: cells.append("".join(cur).strip())
+    return [c for c in cells if c]
+
+def row_to_text(spans):
+    """one visual row: spans sorted left to right, superscripts kept with their base"""
+    if not spans: return "", 0
+    spans = sorted(spans, key=lambda s: s["bbox"][0])
     base = max(spans, key=lambda s: s["size"])
     bs, by = base["size"], base["origin"][1]
-    parts, mode, buf = [], None, ""
+    parts, mode, buf, prev_end = [], None, "", None
 
     def flush():
         nonlocal buf, mode
@@ -44,15 +69,40 @@ def line_to_text(line):
 
     for s in spans:
         t = s["text"]
-        if not t.strip() and len(t.strip()) == 0 and t == " ": pass
-        small = s["size"] < bs * 0.92
-        y = s["origin"][1]
-        m = "sup" if (small and y < by - 1.2) else ("sub" if (small and y > by + 1.2) else "base")
+        if prev_end is not None and s["bbox"][0] - prev_end > 1.5 and not t.startswith(" "):
+            t = " " + t                     # a real gap between cells
+        prev_end = s["bbox"][2]
+        m = span_class(s, bs, by)
         if m != mode:
             flush(); mode = m
         buf += t
     flush()
-    return "".join(parts)
+    return "".join(parts), len(spans)
+
+def page_rows(page):
+    """merge every line object that sits on the same baseline into one visual row"""
+    lines = []
+    for blk in page.get_text("dict")["blocks"]:
+        if blk.get("type") != 0: continue
+        for line in blk["lines"]:
+            spans = [s for s in line["spans"] if s["text"].strip()]
+            if not spans: continue
+            yc = (line["bbox"][1] + line["bbox"][3]) / 2
+            lines.append((yc, spans))
+    lines.sort(key=lambda t: t[0])
+    rows = []
+    for yc, spans in lines:
+        if rows and abs(rows[-1]["y"] - yc) <= 4.5:
+            rows[-1]["spans"].extend(spans)
+        else:
+            rows.append({"y": yc, "spans": list(spans)})
+    out = []
+    for r in rows:
+        txt, ncells = row_to_text(r["spans"])
+        txt = txt.strip()
+        if txt:
+            out.append({"text": txt, "cells": ncells, "y": r["y"], "c": row_cells(r["spans"])})
+    return out
 
 HEADER = re.compile(r"^(Data Science and Artificial Intelligence \(DA\)|GATE 202[4-6]|"
                     r"Data Science & Art[iﬁ]cial Intelligence - DA|Organizing Institute:.*|"
@@ -62,18 +112,15 @@ def paper(path):
     d = fitz.open(path)
     pages = []
     for pno, page in enumerate(d, 1):
-        lines = []
-        for blk in page.get_text("dict")["blocks"]:
-            if blk.get("type") != 0: continue
-            for line in blk["lines"]:
-                txt = line_to_text(line).strip()
-                if txt and not HEADER.match(txt):
-                    lines.append(txt)
-        pages.append((pno, "\n".join(lines)))
-    full = "\n".join(b for _, b in pages)
+        keep = []
+        for r in page_rows(page):
+            if not HEADER.match(r["text"]):
+                keep.append(r)
+        pages.append((pno, keep))
+    full = "\n".join("\n".join(r["text"] for r in rs) for _, rs in pages)
     offs, pos = [], 0
-    for pno, b in pages:
-        offs.append((pos, pno)); pos += len(b) + 1
+    for pno, rs in pages:
+        offs.append((pos, pno)); pos += len("\n".join(r["text"] for r in rs)) + 1
     def page_at(o):
         p = offs[0][1]
         for s, pn in offs:
@@ -86,7 +133,17 @@ def paper(path):
         num = int(m.group(1)); end = marks[i+1].start() if i+1 < len(marks) else len(full)
         body = full[m.end():end]
         if num not in best or len(body) > len(best[num]["text"]):
-            best[num] = {"text": body, "page": page_at(m.start())}
+            best[num] = {"text": body, "page": page_at(m.start()), "rows": None}
+    # attach the per-row cells, so tables can be rebuilt downstream
+    allrows = [(pno, r) for pno, rs in pages for r in rs]
+    texts, pos = [], 0
+    for pno, r in allrows:
+        texts.append((pos, pos + len(r["text"]), r))
+        pos += len(r["text"]) + 1
+    for num, q in best.items():
+        start = full.find(q["text"][:40]) if q["text"] else -1
+        if start < 0: continue
+        q["rows"] = [r["c"] for a, b, r in texts if a >= start - 1 and b <= start + len(q["text"]) + 1]
     return best
 
 if __name__ == "__main__":

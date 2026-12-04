@@ -642,3 +642,12 @@ line.gp-edge.done + *{stroke:var(--accent)}
   .qstem{font-size:.9rem}
   .qopts li{padding:7px 10px}
 }
+
+/* ---------- tables inside question cards ---------- */
+.qtable-wrap{overflow-x:auto;margin:12px 0 0}
+.qtable{border-collapse:collapse;font-size:.82rem;min-width:0}
+.qtable th,.qtable td{border:1px solid var(--line);padding:5px 12px;text-align:left;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.qtable th{background:var(--bg-soft);font-weight:700;font-size:.76rem;
+  letter-spacing:.02em;text-transform:none;color:var(--fg)}
+.qtable tr:nth-child(even) td{background:var(--bg-soft)}

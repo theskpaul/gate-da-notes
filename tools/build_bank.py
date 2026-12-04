@@ -58,6 +58,51 @@ def plainify(line):
     line = re.sub(r"_\{([^{}]*)\}", r"_\1", line)
     return re.sub(r"[\x01\x02]", "", line)
 
+def find_tables(rows):
+    """a run of rows that each split into short cells is a table"""
+    if not rows: return []
+    KW = {"create", "set", "push", "pop", "if", "else", "while", "for", "return", "def",
+          "end", "output", "print", "insert", "delete", "update", "select", "from", "where"}
+    runs, cur, start_i = [], [], 0
+    for idx, r in enumerate(rows):
+        if r and re.match(r"^\(?[A-D]\)?$", r[0].strip()):
+            r = []                                  # an option row, never a table
+        elif r and r[0].strip().lower().split()[0] in KW:
+            r = []                                  # pseudocode, not tabular data
+        short = (len(r) >= 3 and all(len(c) <= 18 for c in r))
+        if short:
+            if not cur: start_i = idx
+            cur.append(r)
+        else:
+            if len(cur) >= 3: runs.append((start_i, cur))
+            cur = []
+    if len(cur) >= 3: runs.append((start_i, cur))
+    if not runs: return []
+    # a header row often sits immediately above the run with fewer cells
+    fixed = []
+    for st, run in runs:
+        if st > 0:
+            h = rows[st - 1]
+            if h and 2 <= len(h) < len(run[0]) and all(len(c) <= 18 for c in h):
+                run = [h] + run
+        fixed.append(run)
+    runs = fixed
+    runs = [r for r in runs if max(len(x) for x in r) >= 3]
+    if not runs: return []
+    tables = []
+    for best in runs:
+        ncol = max(len(r) for r in best)
+        if ncol > 12: continue                     # a formula, not a table
+        out = []
+        for r in best:
+            cells = list(r)
+            if len(cells) < ncol:                  # a header row can arrive as one run
+                split = " ".join(cells).split(" ")
+                if len(split) == ncol: cells = split
+            out.append(cells)
+        tables.append(out)
+    return tables
+
 def mathify(text):
     """latexify prose lines, leave pseudocode lines alone"""
     return "\n".join(plainify(line) if is_code_line(line) else latexify(line)
@@ -73,6 +118,22 @@ for year, qs in raw.items():
         joined = "\n".join(lines)
         stem, opts = split_options(joined)
         stem = re.sub(r"\n{2,}", "\n", stem).strip()
+        tables = find_tables(q.get("rows") or [])
+        if tables:
+            norm = lambda s: re.sub(r"\s+", " ", s).strip()
+            drop = set()
+            for t in tables:
+                for r in t:
+                    drop.add(norm(" ".join(r)))
+                    drop.add(norm(" ".join(r)[:40]))
+            kept = []
+            for line in stem.split("\n"):
+                nrm = norm(line)
+                if nrm in drop or any(nrm.startswith(d) and len(nrm) <= len(d) + 4 for d in drop if len(d) > 8):
+                    continue
+                kept.append(line)
+            stem = re.sub(r"\n{2,}", "\n", "\n".join(kept)).strip()
+        tbl = tables or None
         if not opts:
             # options that are pure figures leave bare (A) (B) (C) (D) behind
             stem = re.sub(r"(?:\s*\([A-D]\))+\.?\s*$", "", stem).strip()
@@ -83,6 +144,7 @@ for year, qs in raw.items():
             "t": mathify(stem),
             "o": [{"l": o["l"], "t": latexify(o["t"])} for o in opts] if opts else None,
             "code": bool(any(is_code_line(l) for l in stem.split("\n"))),
+            "tbl": tbl,
             "g": prev.get("g", ["Other"]),
         }
         if n <= 10: item["k"] = "GA"

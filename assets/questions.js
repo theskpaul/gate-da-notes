@@ -130,6 +130,22 @@
       main.appendChild(stem);
     }
 
+    if (d.tbl && d.tbl.length) {
+      d.tbl.forEach(function (rows) {
+        var table = el("table", "qtable");
+        rows.forEach(function (row, ri) {
+          var tr = el("tr");
+          row.forEach(function (cell) {
+            tr.appendChild(el(ri === 0 ? "th" : "td", null, cell));
+          });
+          table.appendChild(tr);
+        });
+        var wrap = el("div", "qtable-wrap");
+        wrap.appendChild(table);
+        main.appendChild(wrap);
+      });
+    }
+
     if (d.o && d.o.length) {
       var ol = el("ol", "qopts");
       d.o.forEach(function (o) {

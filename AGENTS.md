@@ -171,6 +171,15 @@ splits on `^[ \t]*Q\.\s?(\d+)(?=\s|$)`. Two traps cost real time:
   drifts one page back for every question.
 - Some papers write `Q.3 Text…` on one line, others put `Q.3` alone. The lookahead `(?=\s|$)` handles both.
 
+**Rows, not lines.** PyMuPDF reports `(i)` and `Preorder` as two separate line objects even though they sit
+on the same baseline — and the same is true of every table cell. `page_rows()` merges all line objects within
+4.5pt of each other into one visual row before building text. Without it, every roman-numeral list, every table
+and every matrix came out shredded one token per line.
+
+**Tables are detected and rebuilt.** A run of three or more rows that all split into short cells becomes a real
+HTML table (`tbl` on the question, rendered by `questions.js`). A header row sitting just above the run is
+pulled in. Pseudocode and option rows are excluded by keyword.
+
 **Superscripts survive.** The PDF marks a superscript with a smaller font at a raised baseline, so
 `extract_math.py` reads span geometry and rebuilds `A3` as `A^{3}`. That is why the maths is trustworthy —
 do not "simplify" that step away.
